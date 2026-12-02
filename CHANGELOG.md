@@ -18,6 +18,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `rnd` and `pi` as inbuilt subroutines for functions
 - `function` placeholder to get a function value
 - Package-specific cache stored in `.cache/packages/<package>.yml` accessible via `QuestPackage`
+- `keep_open` config option for the `dialog` conversation IO to close the dialog after every answer, for Bedrock players joining through Geyser
 ### Changed
 - `particle` action of EffectLib integration is now called `el_particle`
 - Schedule last execution times are now cached in each package's cache file under `schedules` instead of a single global file
@@ -31,6 +32,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `run` action and replaced it with implicit actions; a migrator converts existing `run` actions to implicit subsections
 ### Fixed
 - `function` condition did not resolve identifiers properly
+- `dialog` conversation IO settings `close_with_escape` and `close_button_enabled` were swapped
+- `dialog` conversation IO close button showed the raw key `mco.selectServer.close` on Minecraft 26.3, which removed that translation
 ### Security
 
 ## [3.3.0] - 2026-11-08

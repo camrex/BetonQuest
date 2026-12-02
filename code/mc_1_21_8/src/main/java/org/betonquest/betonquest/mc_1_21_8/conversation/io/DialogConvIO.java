@@ -29,7 +29,7 @@ public class DialogConvIO implements ConversationIO {
     /**
      * Button for closing the conversation.
      */
-    public static final Component CLOSE_TEXT = Component.translatable("mco.selectServer.close", NamedTextColor.RED);
+    public static final Component CLOSE_TEXT = Component.translatable("gui.cancel", NamedTextColor.RED);
 
     /**
      * An empty component constant.
@@ -165,7 +165,7 @@ public class DialogConvIO implements ConversationIO {
         return DialogBase.builder(title)
                 .canCloseWithEscape(settings.closeButtonEnabled() && settings.closeWithEscape() && !conv.isMovementBlock())
                 .pause(false)
-                .afterAction(options.isEmpty() ? DialogBase.DialogAfterAction.CLOSE : DialogBase.DialogAfterAction.NONE)
+                .afterAction(options.isEmpty() || !settings.keepOpen() ? DialogBase.DialogAfterAction.CLOSE : DialogBase.DialogAfterAction.NONE)
                 .body(bodies)
                 .build();
     }

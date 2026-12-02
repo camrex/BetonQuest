@@ -11,6 +11,7 @@ import org.bukkit.configuration.ConfigurationSection;
  * @param buttonWidth         the minimum width for buttons
  * @param closeWithEscape     whether the dialog can be closed using the Escape key
  * @param closeButtonEnabled  whether the close button is enabled
+ * @param keepOpen            whether the dialog stays open after an answer was picked until the next one is shown
  */
 public record DialogSettings(
         boolean questerInTitle,
@@ -18,7 +19,8 @@ public record DialogSettings(
         int buttonRenderPadding,
         int buttonWidth,
         boolean closeWithEscape,
-        boolean closeButtonEnabled
+        boolean closeButtonEnabled,
+        boolean keepOpen
 ) {
 
     /**
@@ -36,6 +38,7 @@ public record DialogSettings(
 
         final boolean closeButtonEnabled = section.getBoolean("close_button_enabled", true);
         final boolean closeWithEscape = section.getBoolean("close_with_escape", true);
-        return new DialogSettings(questerInTitle, onlyButtons, buttonRenderPadding, defaultButtonWidth, closeButtonEnabled, closeWithEscape);
+        final boolean keepOpen = section.getBoolean("keep_open", true);
+        return new DialogSettings(questerInTitle, onlyButtons, buttonRenderPadding, defaultButtonWidth, closeWithEscape, closeButtonEnabled, keepOpen);
     }
 }

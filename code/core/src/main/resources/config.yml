@@ -88,6 +88,7 @@ conversation:
       button_render_padding: 13
       close_with_escape: true
       close_button_enabled: true
+      keep_open: true
 npc:
   accept_left_click: false
   interaction_limit: 500

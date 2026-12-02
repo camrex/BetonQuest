@@ -230,6 +230,9 @@ Every io has its own settings that can be configured in the `io` section.
     * `button_render_padding` - Button padding left and right in pixels; buttons are aligned to the center.
     * `close_with_escape` - Whether the `esc` key will close the dialog.
     * `close_button_enabled` - Whether a button to close the dialog should be shown.
+    * `keep_open` - Whether the dialog stays open after the player picked an answer until the next text is shown.
+        Set this to `false` if Bedrock players join through Geyser: Geyser shows a dialog that stays open
+        again after every answer, so the previous text reappears and the last one has to be dismissed twice.
 
 * `chest`  
   Settings for the chest conversation IO.
